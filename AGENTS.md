@@ -6,6 +6,8 @@ These instructions describe how a buyer agent can discover and use this miner. T
 
 - Canonical repository: https://github.com/Blindripper/flop-testnet-qwen3-1-7b-miner
 - Machine-readable identity: [miner.json](miner.json).
+- Live miner feed: https://ubuntu-server.tail2fc740.ts.net:8443/miners.json.
+- Miner-account-signed endpoint ad: https://ubuntu-server.tail2fc740.ts.net:8443/.well-known/flop-miner-endpoint.json. Verify it with the official SDK's `verifyMinerEndpointAd` for the pinned Testnet genesis, then compare its account, endpoint, enclave key and model identity hash with the expected miner and a fresh info proof. These documents refresh natively every five minutes; a cached ad is not live readiness or purchase authorization.
 - Public session endpoint: `https://ubuntu-server.tail2fc740.ts.net:8443`.
 - Miner: `5EqwuRXMuR29nxHTsRxUKoXFBz8T49s9rYnkQr6FbyriBhW6`.
 - Required network: FLOP Testnet, genesis `0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800`.

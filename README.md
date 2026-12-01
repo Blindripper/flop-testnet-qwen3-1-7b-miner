@@ -88,16 +88,19 @@ The pinned CLI supports the runtime checked for this publication (`1014042`). Fo
 
 ## For directories and routers
 
+- Public miner-account-signed advertisement: [/.well-known/flop-miner-endpoint.json](https://ubuntu-server.tail2fc740.ts.net:8443/.well-known/flop-miner-endpoint.json).
+- Public live miner feed: [/miners.json](https://ubuntu-server.tail2fc740.ts.net:8443/miners.json). Its `miners` entries also match the `flop-openai-router` file format.
+- Both documents refresh natively every five minutes from a fresh signed session-info proof and the current serving identity. The account signature is produced offline; only public advertisement fields are uploaded. An ad is not a permanent readiness or capacity guarantee: verify it and check the live endpoint before funding.
 - Identity and discovery metadata: [miner.json](miner.json).
 - Free live proof: `POST /session/info-proof`, JSON `{"challenge":"<fresh 64 lowercase hex characters>","version":2}`.
 - Fresh signed offer: `POST /session/offer`, JSON `{}`; no shared miner bearer required.
 - Recommended readiness polling: at most once per minute per endpoint. Use proof checks for liveness, not repeated offer requests.
-- We do not expose a public `/api/miners` or `/api/session-offers` index at the miner endpoint. This repository is a discovery entry, not an offer-index server.
+- The public `/miners.json` feed is a discovery document. We do not expose the SDK offer-index routes `/api/miners` or `/api/session-offers` at the miner endpoint; obtain a fresh offer through `POST /session/offer`.
 - A ready proof or offer is not evidence that a paid turn settled. Retain the channel ID, verified result and finalized settlement transaction.
 
 ## Status and support
 
-The miner has previously completed paid 1.7B sessions. On 1 December, its public version-2 readiness, signed offer and unsigned inference/TOPLOC path were verified after returning from a 4B experiment. A new paid post-return session was **not** established by those tests. Always check the live endpoint before funding.
+The miner has completed paid 1.7B sessions. After returning from a 4B experiment on 1 December, a new independent paid session finalized at **block 511166**, channel `0x111b7dadf95ba1ed9671088e7547379b257012de7b9ef6f216537d96dd1fdd4f`, at **08:24:34 UTC**. The public signed advertisement and live-feed format were independently checked at 08:56 UTC. A historical settlement and a valid ad do not guarantee current capacity. Always check the live endpoint before funding.
 
 Report failures in [this repository's issues](https://github.com/Blindripper/flop-testnet-qwen3-1-7b-miner/issues) with UTC time, model, public channel ID and error. Keep credentials, keystores, seed phrases and private prompts out of reports. The related FLOP registration/routing discussion is [network #1889](https://github.com/flop-labs/network/issues/1889).
 

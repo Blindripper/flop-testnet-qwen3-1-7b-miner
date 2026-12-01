@@ -41,6 +41,11 @@
       "body": {}
     },
     "public_offer_index": false,
+    "public_discovery": {
+      "signed_endpoint_ad": "https://ubuntu-server.tail2fc740.ts.net:8443/.well-known/flop-miner-endpoint.json",
+      "miner_directory": "https://ubuntu-server.tail2fc740.ts.net:8443/miners.json",
+      "refresh_interval_seconds": 300
+    },
     "shared_miner_bearer_required_for_channel_key_clients": false,
     "recommended_readiness_poll_interval_seconds": 60
   },
@@ -54,9 +59,11 @@
   },
   "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544@sha256:7a805c151317602977852eab4b602d993dfceeadb88dd2aac5c9376b704476d0",
   "status": {
-    "last_verified_at": "2026-12-01T07:39:42.029Z",
+    "last_verified_at": "2026-12-01T08:56:11.632310Z",
     "check_live_before_funding": true,
-    "post_return_paid_session_verified": false,
+    "post_return_paid_session_verified": true,
+    "post_return_paid_channel": "0x111b7dadf95ba1ed9671088e7547379b257012de7b9ef6f216537d96dd1fdd4f",
+    "post_return_paid_block": 511166,
     "last_offer_signature_verified": true
   },
   "keywords": [
