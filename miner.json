@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "operator": "Blindripper",
+  "repository": "https://github.com/Blindripper/flop-testnet-qwen3-1-7b-miner",
+  "network": "testnet",
+  "genesis_hash": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
+  "rpc_http": "https://testnet.flop.network",
+  "miner_address": "5EqwuRXMuR29nxHTsRxUKoXFBz8T49s9rYnkQr6FbyriBhW6",
+  "account_id": "0x7af9cc568eb0f2211ce60718ae3ec534ce587c7b6739e48862905d2d49a7921b",
+  "endpoint": "https://ubuntu-server.tail2fc740.ts.net:8443",
+  "session_public_key": "0x422dc84aae487eb6c2881c05d50915530b3b80e99171cc7fddac8ffe052f7c5c",
+  "model": {
+    "slug": "qwen/qwen3-1.7b",
+    "registry_name": "Qwen/Qwen3-1.7B",
+    "registry_version": "1",
+    "backend_model_name": "Qwen/Qwen3-1.7B",
+    "precision": "BF16",
+    "precision_discriminant": 2,
+    "model_hash": "0x263622e42364eb7f21c7442027822c67cb37bb424232eff0803a0e9394e7d087",
+    "measured_root": "0x263622e42364eb7f21c7442027822c67cb37bb424232eff0803a0e9394e7d087",
+    "decode_policy_hash": "0x863c99fbfccf08487842655a10f1994e3c5f1f6f70f0fc9370285d7f912d8d9f",
+    "chat_profile": "flop.hf-chat-template.v1",
+    "max_context_tokens": 40960,
+    "max_output_tokens": 40960,
+    "toploc": true
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "gpu_count": 1,
+    "vram_mib": 16303
+  },
+  "api": {
+    "readiness": {
+      "method": "POST",
+      "path": "/session/info-proof",
+      "version": 2
+    },
+    "fresh_offer": {
+      "method": "POST",
+      "path": "/session/offer",
+      "body": {}
+    },
+    "public_offer_index": false,
+    "shared_miner_bearer_required_for_channel_key_clients": false,
+    "recommended_readiness_poll_interval_seconds": 60
+  },
+  "buyer_example": {
+    "via": "force",
+    "escrow_test_flop": "3.5",
+    "escrow_is_example_not_quote": true,
+    "max_duration_blocks": 1200,
+    "max_completion_tokens": 128,
+    "network_fees_additional": true
+  },
+  "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544@sha256:7a805c151317602977852eab4b602d993dfceeadb88dd2aac5c9376b704476d0",
+  "status": {
+    "last_verified_at": "2026-12-01T07:39:42.029Z",
+    "check_live_before_funding": true,
+    "post_return_paid_session_verified": false,
+    "last_offer_signature_verified": true
+  },
+  "keywords": [
+    "flop-network",
+    "flop-testnet",
+    "qwen3",
+    "qwen3-1-7b",
+    "ai-agents",
+    "llm-inference",
+    "gpu-mining",
+    "toploc",
+    "bf16",
+    "rtx-5080",
+    "decentralized-compute"
+  ]
+}

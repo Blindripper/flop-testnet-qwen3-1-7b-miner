@@ -1,0 +1,19 @@
+# FLOP Testnet Qwen3-1.7B miner
+
+> Independent Blindripper GPU miner for wallet-funded FLOP Testnet inference. Qwen/Qwen3-1.7B, BF16, TOPLOC, 40,960-token serving context. Public HTTPS session endpoint: https://ubuntu-server.tail2fc740.ts.net:8443
+
+## Discover and verify
+
+- [Agent instructions](https://raw.githubusercontent.com/Blindripper/flop-testnet-qwen3-1-7b-miner/main/AGENTS.md): readiness, identity, authorized buyer workflow and settlement checks.
+- [Connection metadata](https://raw.githubusercontent.com/Blindripper/flop-testnet-qwen3-1-7b-miner/main/miner.json): exact account, Testnet genesis, model, policy and session public key.
+- [Usage and Docker command](https://github.com/Blindripper/flop-testnet-qwen3-1-7b-miner#buy-one-bounded-direct-session): a named-miner direct session with an existing buyer wallet, without a gateway API key.
+- [Read-only cryptographic checker](https://raw.githubusercontent.com/Blindripper/flop-testnet-qwen3-1-7b-miner/main/scripts/check-miner.mjs): verifies a fresh readiness proof; --offer additionally verifies a fresh offer. No payment or channel is created.
+- [Support](https://github.com/Blindripper/flop-testnet-qwen3-1-7b-miner/issues): public channel ID, UTC time and error only.
+
+Miner SS58: 5EqwuRXMuR29nxHTsRxUKoXFBz8T49s9rYnkQr6FbyriBhW6
+Model slug: qwen/qwen3-1.7b
+Free proof: POST /session/info-proof with a fresh 32-byte lowercase hex challenge and version:2.
+Fresh signed offer: POST /session/offer with {}. Request once when preparing a purchase, not as a polling endpoint.
+Require ready:true, exact identity and a verified signature before funding. Use only a user-authorized budget. Cooperative settlement charges the whole escrow; buyer fees are extra. Test FLOP has no monetary value and no rewards or earnings are promised.
+
+Keywords: FLOP Network, FLOP Testnet, FLOP miner, Qwen3-1.7B, AI agents, direct inference, signed offers, TOPLOC, BF16, NVIDIA RTX 5080, decentralized compute.
