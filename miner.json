@@ -69,9 +69,13 @@
     "effective_max_turns": 1,
     "base_offer_min_escrow_test_flop": "4.5",
     "base_offer_max_turns": 4,
-    "pause_fee_multiplier_at": "2.5",
+    "pause_fee_multiplier_at": null,
     "requires_liquid_fee_reserve": true,
-    "profit_guaranteed": false
+    "profit_guaranteed": false,
+    "policy_version": 2,
+    "reserve_new_sessions": 1,
+    "extra_reserve_sessions": 0,
+    "completion_policy": "known_accepted_channel_actual_call_fee"
   },
   "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544@sha256:7a805c151317602977852eab4b602d993dfceeadb88dd2aac5c9376b704476d0",
   "status": {
