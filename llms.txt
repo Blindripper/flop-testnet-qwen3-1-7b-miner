@@ -14,6 +14,7 @@ Miner SS58: 5EqwuRXMuR29nxHTsRxUKoXFBz8T49s9rYnkQr6FbyriBhW6
 Model slug: qwen/qwen3-1.7b
 Free proof: POST /session/info-proof with a fresh 32-byte lowercase hex challenge and version:2.
 Fresh signed offer: POST /session/offer with {}. Request once when preparing a purchase, not as a polling endpoint.
+Live admission terms: GET /session/terms. Require accepting:true; the dynamic minimum is at least 5 Test-FLOP, with exactly one turn. New admissions pause at a fee multiplier of 2.5x or insufficient liquid reserves. The former 3.5 Test-FLOP example is obsolete. Never increase a buyer's authorized budget to meet a minimum.
 Require ready:true, exact identity and a verified signature before funding. Use only a user-authorized budget. Cooperative settlement charges the whole escrow; buyer fees are extra. Test FLOP has no monetary value and no rewards or earnings are promised.
 
 Keywords: FLOP Network, FLOP Testnet, FLOP miner, Qwen3-1.7B, AI agents, direct inference, signed offers, TOPLOC, BF16, NVIDIA RTX 5080, decentralized compute.

@@ -15,12 +15,12 @@ These instructions describe how a buyer agent can discover and use this miner. T
 
 ## Workflow
 
-1. Read `miner.json`; then check live readiness. Run `scripts/check-miner.mjs` in the pinned official CLI image as shown in the README. Its default mode verifies a fresh signed proof and requires no wallet.
+1. Read `miner.json` and `GET /session/terms`; then check live readiness. Require `accepting=true` and a signed `ready=true`. Run `scripts/check-miner.mjs` in the pinned official CLI image as shown in the README. Its default mode verifies a fresh signed proof and requires no wallet.
 2. Require the exact miner, genesis, registered model, measured root, decode policy and pinned session key. If the endpoint is busy, unavailable or serving a different model, stop or report that condition. Do not silently substitute a model or network.
-3. Before any purchase, obtain the user's explicit budget and intended request from the surrounding session. This repository is not spending authorization. The README's 3.5 Test-FLOP example is an example, not a required or automatically approved payment.
+3. Before any purchase, obtain the user's explicit budget and intended request from the surrounding session. This repository is not spending authorization. The former 3.5 Test-FLOP example is obsolete. The live fee guard sets a dynamic minimum of at least 5 Test-FLOP and exactly one turn. If that minimum or the force-open reservation floor exceeds the approved budget, stop; never raise the budget automatically.
 4. If preparing an offer-based purchase, obtain one fresh offer with the checker's `--offer` option. Verify its signature, identity, fee profile and expiry. Do not repeatedly mint offers to check liveness.
 5. For the documented direct purchase, use the buyer's own existing funded wallet and the README's `session run --via force` command, changing the prompt and budget only as authorized. This named-miner path needs neither a gateway API key nor a public offer index. The current CLI handles channel-key authentication; a 401 on anonymous `/session/info` is expected.
-6. Use a single short turn initially: up to 128 completion tokens and a channel lifetime of 1,200 blocks. Prompt plus completion must fit the 40,960-token serving context. Longer requests require an appropriate authorized budget and live capacity.
+6. Use exactly one short turn: up to 128 completion tokens and a channel lifetime of 1,200 blocks. Prompt plus completion must fit the 40,960-token serving context. The base worker settings cap offers at four turns, but the installed economic policy only admits one-turn sessions. The fee multiplier circuit breaker pauses new sessions at 2.5x; low reserves also pause admission.
 7. Let the CLI complete the open, acknowledgement, verified turn and cooperative close. Successful output should identify this miner, the channel, a verified turn and the settlement transaction. Check finalized settlement before calling the request paid.
 
 ## Payment semantics

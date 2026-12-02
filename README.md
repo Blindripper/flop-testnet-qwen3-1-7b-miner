@@ -51,6 +51,8 @@ docker run --rm --read-only -v "$PWD:/app/miner:ro" --entrypoint node \
 
 The checker verifies the challenge signature, miner account, pinned session key, Testnet genesis and complete model identity. It opens no channel, signs no transaction and sends no payment. `ready=false`, a changed model or a failed check means **do not fund a session**.
 
+Read `GET /session/terms` before approving a budget. It publishes the current `minEscrowFlop`, `maxTurns`, `accepting` and refusal `reason`. The fee guard uses live chain fees, a 50% fee allowance, a 20% payment-loss allowance and a further 20% token margin. Its minimum is dynamic and at least **5 Test-FLOP**, with **one turn per session**. It pauses new admissions when the fee multiplier reaches **2.5x** or liquid reserves are insufficient. HTTP 200 on the proof endpoint proves reachability; a signed `ready=false` still means the miner is unavailable for new work.
+
 ## Obtain a fresh signed offer
 
 When preparing a purchase, add `--offer` to the checker:
@@ -68,6 +70,8 @@ Use your **own existing, funded Testnet buyer wallet**. Keep its keystore outsid
 
 The following Bash/WSL example makes one short request using the direct **force-open** path. This path does not require the official offer index or a gateway API key:
 
+Set `FLOP_SESSION_BUDGET` to a buyer-authorized amount after checking live terms and a signed ready proof. If `accepting` is false or the required minimum exceeds the approved budget, stop before opening a channel.
+
 ```bash
 export FLOP_CLI='ghcr.io/flop-labs/flop-core/cli:v0.1.544@sha256:7a805c151317602977852eab4b602d993dfceeadb88dd2aac5c9376b704476d0'
 docker run --rm --network host -e FLOP_BUYER_PASSWORD \
@@ -78,11 +82,11 @@ docker run --rm --network host -e FLOP_BUYER_PASSWORD \
   --miner 5EqwuRXMuR29nxHTsRxUKoXFBz8T49s9rYnkQr6FbyriBhW6 \
   --endpoint https://ubuntu-server.tail2fc740.ts.net:8443 \
   --model qwen/qwen3-1.7b \
-  --max-flop 3.5 --max-duration 1200 --max-tokens 128 \
+  --max-flop "${FLOP_SESSION_BUDGET:?Set the buyer-authorized budget after checking live terms}" --max-duration 1200 --max-tokens 128 \
   --prompt 'Explain a Merkle proof in two short sentences.' --json
 ```
 
-**Budget:** `3.5` Test-FLOP is an illustrative, voluntary session payment, not a quoted minimum. Choose an amount explicitly authorized by the buyer. A cooperative close pays the **whole escrow** according to the network's fee split; `--max-flop` is not a refundable token allowance. Buyer transaction fees are additional. Force-open has a separate chain-derived reservation floor; the signed offer's `minEscrow` does not replace that floor. The example uses a lifetime of **1,200 blocks**, not a 120-block short channel. Let the CLI finish verification and settlement.
+**Budget:** Use the current live minimum and an explicitly authorized buyer budget. The earlier 3.5 Test-FLOP example is obsolete. The worker now has explicit base settings `SESSION_OFFER_MIN_ESCROW_FLOP=4.5` and `SESSION_OFFER_MAX_TURNS=4`; the installed fee guard applies the stricter dynamic minimum and one-turn limit described above. Offers advertise those effective limits. These projections do not guarantee profitable settlement. A cooperative close pays the **whole escrow** according to the network's fee split; `--max-flop` is not a refundable token allowance. Buyer transaction fees are additional. Force-open has a separate chain-derived reservation floor; the signed offer's `minEscrow` does not replace that floor. The example uses a lifetime of **1,200 blocks**. Let the CLI finish verification and settlement.
 
 The pinned CLI supports the runtime checked for this publication (`1014042`). For later upgrades, first check the current official [releases](https://flop.network/releases.json) and [direct-session documentation](https://docs.flop.network/docs/send-to-specific-miner). Container build versions and npm CLI versions are different version sequences.
 
@@ -94,6 +98,8 @@ The pinned CLI supports the runtime checked for this publication (`1014042`). Fo
 - Identity and discovery metadata: [miner.json](miner.json).
 - Free live proof: `POST /session/info-proof`, JSON `{"challenge":"<fresh 64 lowercase hex characters>","version":2}`.
 - Fresh signed offer: `POST /session/offer`, JSON `{}`; no shared miner bearer required.
+- Effective admission terms: `GET /session/terms`; obey its dynamic minimum, one-turn limit and `accepting` state before opening any channel. A refusal is expected while gas is high or the reserve is low.
+- `flop-openai-router` discovers ready miners through [flopmesh.com](https://flopmesh.com/live). Inclusion requires the directory operator's approval; this repository and feed do not claim that approval has been granted.
 - Recommended readiness polling: at most once per minute per endpoint. Use proof checks for liveness, not repeated offer requests.
 - The public `/miners.json` feed is a discovery document. We do not expose the SDK offer-index routes `/api/miners` or `/api/session-offers` at the miner endpoint; obtain a fresh offer through `POST /session/offer`.
 - A ready proof or offer is not evidence that a paid turn settled. Retain the channel ID, verified result and finalized settlement transaction.

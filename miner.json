@@ -40,6 +40,10 @@
       "path": "/session/offer",
       "body": {}
     },
+    "admission_terms": {
+      "method": "GET",
+      "path": "/session/terms"
+    },
     "public_offer_index": false,
     "public_discovery": {
       "signed_endpoint_ad": "https://ubuntu-server.tail2fc740.ts.net:8443/.well-known/flop-miner-endpoint.json",
@@ -51,11 +55,23 @@
   },
   "buyer_example": {
     "via": "force",
-    "escrow_test_flop": "3.5",
+    "escrow_test_flop": null,
     "escrow_is_example_not_quote": true,
+    "budget_source": "Explicit buyer authorization after checking live /session/terms",
+    "max_turns": 1,
     "max_duration_blocks": 1200,
     "max_completion_tokens": 128,
     "network_fees_additional": true
+  },
+  "admission_policy": {
+    "minimum_source": "/session/terms",
+    "minimum_test_flop_lower_bound": "5",
+    "effective_max_turns": 1,
+    "base_offer_min_escrow_test_flop": "4.5",
+    "base_offer_max_turns": 4,
+    "pause_fee_multiplier_at": "2.5",
+    "requires_liquid_fee_reserve": true,
+    "profit_guaranteed": false
   },
   "cli_image": "ghcr.io/flop-labs/flop-core/cli:v0.1.544@sha256:7a805c151317602977852eab4b602d993dfceeadb88dd2aac5c9376b704476d0",
   "status": {
